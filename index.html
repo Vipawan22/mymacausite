@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover Macau - Where East Meets West</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section with Macau Background */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://www.worldtravelguide.net/wp-content/uploads/2017/03/shu-Macau-1006756141-1440x823.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content {
+            z-index: 2;
+            position: relative;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d, #6bcf7f, #4ecdc4);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease-in-out infinite;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #D4AF37, #FFD700);
+            color: #333;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.6);
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav.scrolled {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #0e6a1d;
+            cursor: pointer;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: #D4AF37;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: #D4AF37;
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* Page System */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Topics Grid */
+        .topics-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), 
+                        url('https://images.unsplash.com/photo-1578663809116-62dc8b50c4c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(45deg, #D4AF37, #FFD700);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .topic-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .topic-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(45deg, #D4AF37, #FFD700);
+        }
+
+        .topic-image {
+            height: 200px;
+            background: linear-gradient(45deg, #8B0000, #DC143C);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .topic-content {
+            padding: 1.5rem;
+        }
+
+        .topic-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .topic-description {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .media-placeholder {
+            background: #f0f0f0;
+            border: 2px dashed #D4AF37;
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            color: #888;
+            margin-top: 1rem;
+        }
+
+        /* Individual Topic Pages */
+        .topic-page {
+            min-height: 100vh;
+            padding: 6rem 2rem 2rem;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1578470398857-76c37de4b54a?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .topic-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+        }
+
+        .topic-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+        }
+
+        .topic-header p {
+            font-size: 1.3rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+
+        .back-button {
+            background: linear-gradient(45deg, #D4AF37, #FFD700);
+            color: #333;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.6);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .video-section, .image-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .video-section h3, .image-section h3 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .video-section iframe {
+            width: 100%;
+            height: 300px;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .video-placeholder {
+            background: #000;
+            border-radius: 10px;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .image-gallery img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .image-gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        .image-placeholder {
+            background: #f0f0f0;
+            border-radius: 10px;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            border: 2px dashed #D4AF37;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .footer h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.2rem; }
+            .nav-menu { display: none; }
+            .topics-grid { grid-template-columns: 1fr; }
+            .content-grid { grid-template-columns: 1fr; }
+            .image-gallery { grid-template-columns: 1fr; }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="showHomePage()">🏛️ Discover Macau</div>
+            <ul class="nav-menu">
+                <li><a href="#" onclick="showHomePage()">Home</a></li>
+                <li><a href="#topics">Topics</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page active">
+        <!-- Hero Section -->
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <h1>Discover Macau</h1>
+                <p>Where East Meets West in Perfect Harmony</p>
+                <a href="#topics" class="cta-button">Explore Topics</a>
+            </div>
+        </section>
+
+        <!-- Topics Section -->
+        <section class="topics-section" id="topics">
+            <div class="container">
+                <h2 class="section-title">Explore Macau</h2>
+                <div class="topics-grid">
+                    
+                    <div class="topic-card" onclick="showTopicPage('asian-heritage')">
+                        <div class="topic-image">🏯</div>
+                        <div class="topic-content">
+                            <h3 class="topic-title">Asian Heritage</h3>
+                            <p class="topic-description">Discover Macau's rich Asian heritage and its unique blend of Chinese and Portuguese cultures.</p>
+                            <div class="media-placeholder">
+                                📹 Click to explore videos & images
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="topic-card" onclick="showTopicPage('health-wellness')">
+                        <div class="topic-image">🏥</div>
+                        <div class="topic-content">
+                            <h3 class="topic-title">Health and Wellness</h3>
+                            <p class="topic-description">Explore Macau's healthcare system and traditional wellness practices.</p>
+                            <div class="media-placeholder">
+                                📹 Click to explore videos & images
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="topic-card" onclick="showTopicPage('political-leadership')">
+                        <div class="topic-image">🏛️</div>
+                        <div class="topic-content">
+                            <h3 class="topic-title">Political Leadership</h3>
+                            <p class="topic-description">Learn about Macau's unique "One Country, Two Systems" governance structure.</p>
+                            <div class="media-placeholder">
+                                📹 Click to explore videos & images
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="topic-card" onclick="showTopicPage('personality-culture')">
+                        <div class="topic-image">🎭</div>
+                        <div class="topic-content">
+                            <h3 class="topic-title">Personality & Culture</h3>
+                            <p class="topic-description">Experience the warm hospitality and unique personality of Macau's people.</p>
+                            <div class="media-placeholder">
+                                📹 Click to explore videos & images
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="topic-card" onclick="showTopicPage('cultural-festivals')">
+                        <div class="topic-image">🎊</div>
+                        <div class="topic-content">
+                            <h3 class="topic-title">Cultural Festivals</h3>
+                            <p class="topic-description">Celebrate vibrant festivals that blend Eastern and Western traditions.</p>
+                            <div class="media-placeholder">
+                                📹 Click to explore videos & images
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="topic-card" onclick="showTopicPage('local-entertainment')">
+                        <div class="topic-image">🎰</div>
+                        <div class="topic-content">
+                            <h3 class="topic-title">Local Entertainment</h3>
+                            <p class="topic-description">From world-class casinos to traditional performances, discover Macau's entertainment scene.</p>
+                            <div class="media-placeholder">
+                                📹 Click to explore videos & images
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="topic-card" onclick="showTopicPage('languages-dialects')">
+                        <div class="topic-image">🗣️</div>
+                        <div class="topic-content">
+                            <h3 class="topic-title">Languages & Dialects</h3>
+                            <p class="topic-description">Explore the linguistic diversity with Cantonese, Portuguese, and Mandarin influences.</p>
+                            <div class="media-placeholder">
+                                📹 Click to explore videos & images
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="topic-card" onclick="showTopicPage('traditional-sports')">
+                        <div class="topic-image">🥋</div>
+                        <div class="topic-content">
+                            <h3 class="topic-title">Traditional Sports</h3>
+                            <p class="topic-description">Experience martial arts, dragon boat racing, and other traditional sports.</p>
+                            <div class="media-placeholder">
+                                📹 Click to explore videos & images
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="topic-card" onclick="showTopicPage('architectural-beauty')">
+                        <div class="topic-image">🏰</div>
+                        <div class="topic-content">
+                            <h3 class="topic-title">Architectural Beauty</h3>
+                            <p class="topic-description">Marvel at the stunning blend of Portuguese colonial and Chinese architecture.</p>
+                            <div class="media-placeholder">
+                                📹 Click to explore videos & images
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="topic-card" onclick="showTopicPage('population')">
+                        <div class="topic-image">👥</div>
+                        <div class="topic-content">
+                            <h3 class="topic-title">Population</h3>
+                            <p class="topic-description">Learn about Macau's diverse population and demographic characteristics.</p>
+                            <div class="media-placeholder">
+                                📹 Click to explore videos & images
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="topic-card" onclick="showTopicPage('communication')">
+                        <div class="topic-image">📱</div>
+                        <div class="topic-content">
+                            <h3 class="topic-title">Communication</h3>
+                            <p class="topic-description">Discover how modern technology connects Macau to the world.</p>
+                            <div class="media-placeholder">
+                                📹 Click to explore videos & images
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="topic-card" onclick="showTopicPage('environment')">
+                        <div class="topic-image">🌿</div>
+                        <div class="topic-content">
+                            <h3 class="topic-title">Environment</h3>
+                            <p class="topic-description">Explore Macau's environmental initiatives and natural beauty.</p>
+                            <div class="media-placeholder">
+                                📹 Click to explore videos & images
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer" id="contact">
+            <div class="container">
+                <h3>Experience the Magic of Macau</h3>
+                <p>Where Portuguese charm meets Chinese tradition in Asia's most unique destination</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Individual Topic Pages -->
+    
+    <!-- Asian Heritage -->
+    <div id="asian-heritage" class="page">
+        <div class="topic-page">
+            <div class="container">
+                <button class="back-button" onclick="showHomePage()">← Back to Home</button>
+                <div class="topic-header">
+                    <h1>🏯 Asian Country</h1>
+                    <p>Discover Macau's rich Asian heritage and its unique blend of Chinese and Portuguese cultures</p>
+                </div>
+                <div class="content-grid">
+                    <div class="video-section">
+                        <h3>📹 Featured Video</h3>
+                        <iframe src="https://www.youtube.com/embed/sUv3xPZsiyk" 
+                                title="Macau Heritage" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>
+                        <p>Experience the fascinating blend of Eastern and Western cultures that makes Macau unique.</p>
+                    </div>
+                    <div class="image-section">
+                        <h3>🖼️ Photo Gallery</h3>
+                        <div class="image-gallery">
+                            <img src="https://th.bing.com/th/id/R.2339dfea7ef3136945a7c2837541e687?rik=kCNEvk3XrUk3ig&pid=ImgRaw&r=0" alt="Macau building">
+                            <img src="https://media.cnn.com/api/v1/images/stellar/prod/171122180841-macao-casinos-grand-lisboa-first-floor-gaming-area-1.jpg?q=w_1600,h_900,x_0,y_0,c_fill/h_618" alt="Macau Casino">
+                            <img src="https://th.bing.com/th/id/R.6f4bc6d4863e188abd24c60d5513156d?rik=rk%2fDMIDz5YtiKQ&riu=http%3a%2f%2fwww.worldatlas.com%2fimg%2flocator%2fcity%2f025%2f13925-macau-locator-map.jpg&ehk=SfNjtEDe4VuQ43YOI9vUiDfGt5hGJWQK9z6IadRo1EA%3d&risl=&pid=ImgRaw&r=0" alt="Macau Location">
+                            <img src="https://tse1.mm.bing.net/th/id/OIP.fjiaebeufJTqySpuchSIOQHaE6?cb=thfvnext&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Macau Eggtart">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cultural Festivals -->
+    <div id="cultural-festivals" class="page">
+        <div class="topic-page">
+            <div class="container">
+                <button class="back-button" onclick="showHomePage()">← Back to Home</button>
+                <div class="topic-header">
+                    <h1>🎊 Cultural Festivals</h1>
+                    <p>Celebrate vibrant festivals that blend Eastern and Western traditions</p>
+                </div>
+                <div class="content-grid">
+                    <div class="video-section">
+                        <h3>📹 Featured Video</h3>
+                        <iframe src="https://www.youtube.com/embed/17gVxanguVc?si=aGn1Vi1U3BXNmDyc" 
+                                title="Cultural Festivals in Macau" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>
+                        <p>Celebrate vibrant festivals that blend Eastern and Western traditions.</p>
+                    </div>
+                    <div class="image-section">
+                        <h3>🖼️ Photo Gallery</h3>
+                        <div class="image-gallery">
+                            <img src="https://thfvnext.bing.com/th/id/OIP.JjUlcQCLJX-I6BxSK1NlEgHaE8?w=265&h=180&c=7&r=0&o=7&cb=thfvnext&dpr=1.3&pid=1.7&rm=3" alt="Dragon Dance">
+                            <img src="https://thfvnext.bing.com/th/id/OIP.IyTn1SAPBVWMRBbd1o0x9gAAAA?w=266&h=191&c=7&r=0&o=7&cb=thfvnext&dpr=1.3&pid=1.7&rm=3" alt="Fireworks">
+                            <img src="https://thfvnext.bing.com/th/id/OIP.1WkHkYg2_aiheacfDxWfewHaFL?w=213&h=180&c=7&r=0&o=5&cb=thfvnext&dpr=1.3&pid=1.7" alt="Street Celebration">
+                            <img src="https://tse4.mm.bing.net/th/id/OIP.fX4u9J0iUENiWOaXy6cqggHaE9?cb=thfvnext&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Traditional Performance">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Personality -->
+    <div id="personality-culture" class="page">
+        <div class="topic-page">
+            <div class="container">
+                <button class="back-button" onclick="showHomePage()">← Back to Home</button>
+                <div class="topic-header">
+                    <h1>🎭 Personality & Culture</h1>
+                    <p>Discover the unique blend of traditions, values, and lifestyles that shape Macau's personality and culture.</p>
+                </div>
+                <div class="content-grid">
+                    <div class="video-section">
+                        <h3>📹 Featured Video</h3>
+                        <iframe src="https://www.youtube.com/embed/tgIAMwBqzzY?si=gzRr47p_qiXfi8M8" 
+                                title="Cultural Festivals in Macau" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>
+                        <p>Discover the unique blend of traditions, values, and lifestyles that shape Macau's personality and culture.</p>
+                    </div>
+                    <div class="image-section">
+                        <h3>🖼️ Photo Gallery</h3>
+                        <div class="image-gallery">
+                            <img src="https://tse3.mm.bing.net/th/id/OIP.MxhjfbZhL0Z60kif4hPsQwHaHa?cb=thfvnext&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Dragon Dance">
+                            <img src="https://tse3.mm.bing.net/th/id/OIP.0F1lrOQr6GD44IuYcrKh3QEsDK?cb=thfvnext&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Fireworks">
+                            <img src="https://macaonews.org/wp-content/uploads/2016/04/people-825x550.jpg" alt="Street Celebration">
+                            <img src="https://tse4.mm.bing.net/th/id/OIP.n-4OJ7_se_XBhxhHuVL8XAHaE8?cb=thfvnext&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Traditional Performance">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Local Entertainment -->
+    <div id="local-entertainment" class="page">
+        <div class="topic-page">
+            <div class="container">
+                <button class="back-button" onclick="showHomePage()">← Back to Home</button>
+                <div class="topic-header">
+                    <h1>🎰 Local Entertainment</h1>
+                    <p>From world-class casinos to traditional performances, discover Macau's entertainment scene</p>
+                </div>
+                <div class="content-grid">
+                    <div class="video-section">
+                        <h3>📹 Featured Video</h3>
+                        <iframe src="https://www.youtube.com/embed/swWx8cfPsgg?si=xm3i4UkBmPBjOe5P" 
+                                title="Cultural Festivals in Macau" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>
+                        <p>From world-class casinos to traditional performances, discover Macau's entertainment scene</p>
+                    </div>
+                    <div class="image-section">
+                        <h3>🖼️ Photo Gallery</h3>
+                        <div class="image-gallery">
+                            <img src="https://thfvnext.bing.com/th/id/OIP.QDrhKzcLDq83YtzyPJry4AHaFj?w=240&h=180&c=7&r=0&o=7&cb=thfvnext&dpr=1.3&pid=1.7&rm=3" alt="Dragon Dance">
+                            <img src="https://tse3.mm.bing.net/th/id/OIP.ZAbg602lIf6dWy64FN6zlAHaFC?cb=thfvnext&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Fireworks">
+                            <img src="https://thfvnext.bing.com/th/id/OIP.f8D1Imab-uX2gx8wFVvXLwHaE2?w=286&h=187&c=7&r=0&o=7&cb=thfvnext&dpr=1.3&pid=1.7&rm=3" alt="Street Celebration">
+                            <img src="https://tse1.mm.bing.net/th/id/OIP.Hs-nfDtnWoP6XAedisELZwHaE8?cb=thfvnext&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Traditional Performance">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Languages & Dialects -->
+    <div id="languages-dialects" class="page">
+        <div class="topic-page">
+            <div class="container">
+                <button class="back-button" onclick="showHomePage()">← Back to Home</button>
+                <div class="topic-header">
+                    <h1>🗣️ Languages & Dialects</h1>
+                    <p>Explore the linguistic diversity with Cantonese, Portuguese, and Mandarin influences</p>
+                </div>
+                <div class="content-grid">
+                    <div class="video-section">
+                        <h3>📹 Featured Video</h3>
+                        <iframe src="https://www.youtube.com/embed/Q2otDg1rIMk?si=QvHPGuxPBYuL-O9j" 
+                                title="Languages & Dialects of Macau" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>
+                        <p>Explore the linguistic diversity with Cantonese, Portuguese, and Mandarin influences.</p>
+                    </div>
+                    <div class="image-section">
+                        <h3>🖼️ Photo Gallery</h3>
+                        <div class="image-gallery">
+                            <img src="https://tse4.mm.bing.net/th/id/OIP.3sJt4CF9cPG5y34ZugV_wgHaEK?cb=thfvnext&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Dragon Dance">
+                            <img src="https://tse2.mm.bing.net/th/id/OIP.YHipcoifr3TX_f2w0NSOBwHaFS?cb=thfvnext&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Fireworks">
+                            <img src="https://tse3.mm.bing.net/th/id/OIP.CqPLTuDVsyCuDNnQ8vnvMQHaHa?cb=thfvnext&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Street Celebration">
+                            <img src="https://thfvnext.bing.com/th/id/OIP.SasjZILbzI0nJg_e_fOvnAHaE8?w=277&h=185&c=7&r=0&o=5&cb=thfvnext&dpr=1.3&pid=1.7" alt="Traditional Performance">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Traditional Sports -->
+    <div id="traditional-sports" class="page">
+        <div class="topic-page">
+            <div class="container">
+                <button class="back-button" onclick="showHomePage()">← Back to Home</button>
+                <div class="topic-header">
+                    <h1>🥋 Traditional Sports</h1>
+                    <p>Experience martial arts, dragon boat racing, and other traditional sports</p>
+                </div>
+                <div class="content-grid">
+                    <div class="video-section">
+                        <h3>📹 Featured Video</h3>
+                        <iframe src="https://www.youtube.com/embed/7gLUZzkaXr0?si=CAkzcMF0myBsjACP" 
+                                title="Traditional Sports of Macau" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>
+                        <p>Experience martial arts, dragon boat racing, and other traditional sports.</p>
+                    </div>
+                    <div class="image-section">
+                        <h3>🖼️ Photo Gallery</h3>
+                        <div class="image-gallery">
+                            <img src="https://www.gov.mo/en/wp-content/uploads/sites/2/2023/06/p23fqohj3p.jpeg" alt="Macau Dragon boat">
+                            <img src="https://thfvnext.bing.com/th/id/OIP.7K56MCdt9KO5EF6qdh_1-wHaE8?o=7&cb=thfvnextrm=3&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Macau Dragon boat">
+                            <img src="https://tse4.mm.bing.net/th/id/OIP.MngV6xgmsPHFNeL7fyLgPAHaEK?cb=thfvnext&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Macau Dragon boat">
+                            <img src="https://tse3.mm.bing.net/th/id/OIP.v6d_eDpgmjxFO9jYwmVRiwHaE7?cb=thfvnext&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Macau Dragon boat">
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Architectural Beauty -->
+    <div id="architectural-beauty" class="page">
+        <div class="topic-page">
+            <div class="container">
+                <button class="back-button" onclick="showHomePage()">← Back to Home</button>
+                <div class="topic-header">
+                    <h1>🏰 Architectural Beauty</h1>
+                    <p>Marvel at the stunning blend of Portuguese colonial and Chinese architecture</p>
+                </div>
+                <div class="content-grid">
+                    <div class="video-section">
+                        <h3>📹 Featured Video</h3>
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                                title="Architectural Beauty of Macau" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>
+                        <p>Marvel at the stunning blend of Portuguese colonial and Chinese architecture.</p>
+                    </div>
+                    <div class="image-section">
+                        <h3>🖼️ Photo Gallery</h3>
+                        <div class="image-gallery">
+                            <div class="image-placeholder">Historic Building</div>
+                            <div class="image-placeholder">Modern Skyline</div>
+                            <div class="image-placeholder">Colonial Architecture</div>
+                            <div class="image-placeholder">Cultural Landmark</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Population -->
+    <div id="population" class="page">
+        <div class="topic-page">
+            <div class="container">
+                <button class="back-button" onclick="showHomePage()">← Back to Home</button>
+                <div class="topic-header">
+                    <h1>👥 Population</h1>
+                    <p>Learn about Macau's diverse population and demographic characteristics</p>
+                </div>
+                <div class="content-grid">
+                    <div class="video-section">
+                        <h3>📹 Featured Video</h3>
+                        <iframe src="https://www.youtube.com/embed/kKadxwYa-Tw?si=2oVuTgZAxLloEJPl" title=" 
+                                title="Population of Macau" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>
+                        <p>Learn about Macau's diverse population and demographic characteristics.</p>
+                    </div>
+                    <div class="image-section">
+                        <h3>🖼️ Photo Gallery</h3>
+                        <div class="image-gallery">
+                            <img src="https://thfvnext.bing.com/th/id/OIP.m-KE7Qr0OzA2dtIfFDfX5AAAAA?w=280&h=185&c=7&r=0&o=7&cb=thfvnext&dpr=1.3&pid=1.7&rm=3" alt="Macau Dragon boat">
+                            <img src="https://tse3.mm.bing.net/th/id/OIP.5mSAm3KcA2-SVAqpHkmKeAHaFa?cb=thfvnext&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Macau Dragon boat">
+                            <img src="https://thfvnext.bing.com/th/id/OIP.dajTKoQlcq7X5iliyKxmBwHaE6?w=281&h=186&c=7&r=0&o=7&cb=thfvnext&dpr=1.3&pid=1.7&rm=3" alt="Macau Dragon boat">
+                            <img src="https://tse2.mm.bing.net/th/id/OIP.P-LD2D1pThjUb_6-HrBPHQHaEo?cb=thfvnext&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Macau Dragon boat">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Communication -->
+    <div id="communication" class="page">
+        <div class="topic-page">
+            <div class="container">
+                <button class="back-button" onclick="showHomePage()">← Back to Home</button>
+                <div class="topic-header">
+                    <h1>📱 Communication</h1>
+                    <p>Discover how modern technology connects Macau to the world</p>
+                </div>
+                <div class="content-grid">
+                    <div class="video-section">
+                        <h3>📹 Featured Video</h3>
+                        <iframe src="https://www.youtube.com/embed/5TBWJ0unyNs?si=PVy0ii9lMBSmuaJr" 
+                                title="Communication in Macau" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>
+                        <p>Discover how modern technology connects Macau to the world.</p>
+                    </div>
+                    <div class="image-section">
+                        <h3>🖼️ Photo Gallery</h3>
+                        <div class="image-gallery">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqv3BN-5HwmaZmCmnKXR2gE4ZVKFEHwEW-6Q&s" alt="Macau using wechat">
+                            <img src="https://img.yicaiglobal.com/src/image/2020/02/3467445331820544.jpg" alt="wechat pay">
+                            <img src="https://static1.straitstimes.com.sg/s3fs-public/articles/2022/03/18/AK_sgcov3_180322.jpg?VersionId=tmRuHMYsJ0J8NaUppmRpIOXTd36LhKw" alt="wechat at restuarant">
+                            <img src="https://mbusiness.sgp1.digitaloceanspaces.com/2017/11/WeChat-696x535.jpg" alt="wechat">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Environment -->
+    <div id="environment" class="page">
+        <div class="topic-page">
+            <div class="container">
+                <button class="back-button" onclick="showHomePage()">← Back to Home</button>
+                <div class="topic-header">
+                    <h1>🌿 Environment</h1>
+                    <p>Explore Macau's environmental initiatives and natural beauty</p>
+                </div>
+                <div class="content-grid">
+                    <div class="video-section">
+                        <h3>📹 Featured Video</h3>
+                        <iframe src="https://www.youtube.com/embed/E4U96SPj7Z8?si=5BiW0ILVyyS8rmzW" 
+                                title="Environment in Macau" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>
+                        <p>Explore Macau's environmental problem from air pollution.</p>
+                    </div>
+                    <div class="image-section">
+                        <h3>🖼️ Photo Gallery</h3>
+                        <div class="image-gallery">
+                            <img src="https://macaonews.org/wp-content/uploads/2023/03/MacauPollution-copy.jpeg" alt="Macau air pollution">
+                            <img src="https://mbusiness.sgp1.digitaloceanspaces.com/2017/11/02-China-R-500-Pollution-696x464.jpg" alt="People wear mask">
+                            <img src="https://macaulifestyle.com/wp-content/uploads/2020/02/macau-cotai-strip-air-pollution-smog-macau-lifestyle-1024x683.jpg" alt="Macau pollution">
+                            <img src="https://cro.fst.um.edu.mo/wp-content/uploads/2020/04/kmmok_rh1-cover1.png" alt="Pollution from industry">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Page navigation system
+        function showHomePage() {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show home page
+            document.getElementById('home-page').classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function showTopicPage(topicId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show selected topic page
+            const targetPage = document.getElementById(topicId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Animate cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Apply animation to all topic cards when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.topic-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
+   
+
+    <!-- Health and Wellness -->
+    <div id="health-wellness" class="page">
+        <div class="topic-page">
+            <div class="container">
+                <button class="back-button" onclick="showHomePage()">← Back to Home</button>
+                <div class="topic-header">
+                    <h1>🏥 Health and Wellness</h1>
+                    <p>Explore Macau's healthcare system and traditional wellness practices</p>
+                </div>
+                <div class="content-grid">
+                    <div class="video-section">
+                        <h3>📹 Featured Video</h3>
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                                title="Health and Wellness in Macau" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>
+                        <p>Discover Macau's modern healthcare system and traditional wellness approaches.</p>
+                    </div>
+                    <div class="image-section">
+                        <h3>🖼️ Photo Gallery</h3>
+                        <div class="image-gallery">
+                            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Modern Hospital">
+                            <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Traditional Medicine">
+                            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Wellness Center">
+                            <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Health Programs">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Political Leadership -->
+    <div id="political-leadership" class="page">
+        <div class="topic-page">
+            <div class="container">
+                <button class="back-button" onclick="showHomePage()">← Back to Home</button>
+                <div class="topic-header">
+                    <h1>🏛️ Political Leadership</h1>
+                    <p>Learn about Macau's unique "One Country, Two Systems" governance structure</p>
+                </div>
+                <div class="content-grid">
+                    <div class="video-section">
+                        <h3>📹 Featured Video</h3>
+                        <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                                title="Political Leadership in Macau" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>
+                        <p>Understand Macau's unique political system and governance structure.</p>
+                    </div>
+                    <div class="image-section">
+                        <h3>🖼️ Photo Gallery</h3>
+                        <div class="image-gallery">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Government Building">
+                            <img src="https://images.unsplash.com/photo-1541872705-1f73c6400ec9?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Official Ceremony">
+                            <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Legislative Assembly">
+                            <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Policy Meeting">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Personality & Culture -->
+    <div id="personality-culture" class="page">
+        <div class="topic-page">
+            <div class="container">
+                <button class="back-button" onclick="showHomePage()">← Back to Home</button>
+                <div class="topic-header">
+                    <h1>🎭 Personality & Culture</h1>
+                    <p>Experience the warm hospitality and unique personality of Macau's people</p>
+                </div>
+                <div class="content-grid">
+                    <div class="video-section">
+                        <h3>📹 Featured Video</h3>
+                        <iframe src="https://www.youtube.com/embed/tgIAMwBqzzY" 
+                                title="Personality & Culture of Macau" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>
+                        <p>Experience the warm hospitality and unique personality of Macau's people.</p>
+                    </div>
+                    <div class="image-section">
+                        <h3>🖼️ Photo Gallery</h3>
+                        <div class="image-gallery">
+                            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Local People">
+                            <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Daily Life">
+                            <img src="https://images.unsplash.com/photo-1559827260
+                            
